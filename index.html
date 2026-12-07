@@ -203,7 +203,7 @@
         }
 
         .drop_down_menu_shown {
-            height: 280px;
+            height: 380px;
             padding: 20px 0;
         }
 
@@ -224,6 +224,11 @@
         /* Sections */
         .section_two {
             padding: 6vw 5vw;
+        }
+
+        #about_main .about_highlight {
+            color: var(--accent-color);
+            font-weight: 600;
         }
 
    
@@ -296,12 +301,15 @@
         /* Work Section */
         .work {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
             margin-top: 30px;
         }
 
         .project-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 430px;
             background-color: var(--card-bg);
             border-radius: 15px;
             overflow: hidden;
@@ -315,8 +323,9 @@
         }
 
         .work_img {
+            order: 2;
             overflow: hidden;
-            height: 200px;
+            height: 190px;
         }
 
         .work_img img {
@@ -331,12 +340,34 @@
         }
 
         .project-card h3 {
+            order: 1;
             padding: 20px 20px 10px;
             font-size: 20px;
             color: var(--dark-color);
         }
 
+        .project_tags {
+            order: 3;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 12px 20px 0;
+        }
+
+        .project_tags span {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 50px;
+            background: var(--accent-color);
+            background-clip: border-box;
+            -webkit-background-clip: border-box;
+            color: #fff;
+            -webkit-text-fill-color: #fff;
+        }
+
         .workDetails {
+            order: 4;
             padding: 0 20px;
             max-height: 0;
             overflow: hidden;
@@ -350,9 +381,10 @@
         }
 
         .work_btn {
+            order: 5;
             display: block;
             width: calc(100% - 40px);
-            margin: 20px;
+            margin: auto 20px 20px;
             padding: 12px;
             background-color: var(--primary-color);
             color: white;
@@ -367,6 +399,96 @@
             background-color: var(--accent-color);
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0, 180, 216, 0.4);
+        }
+
+        .project-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            margin: 0;
+            transform: translate(-50%, -50%);
+            width: min(820px, calc(100% - 32px));
+            max-width: none;
+            max-height: 90vh;
+            padding: 0;
+            border: 0;
+            border-radius: 16px;
+            overflow: visible;
+            background: var(--card-bg);
+            color: var(--text-color);
+            box-shadow: 0 24px 70px rgba(3, 4, 94, 0.3);
+        }
+
+        .project-modal::backdrop {
+            background: rgba(25, 30, 38, 0.68);
+            backdrop-filter: blur(4px);
+        }
+
+        .project-modal_content {
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: inherit;
+        }
+
+        .project-modal_close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(3, 4, 94, 0.8);
+            color: #fff;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .project-modal_close:hover {
+            background: var(--accent-color);
+            transform: rotate(90deg);
+        }
+
+        .project-modal_image {
+            display: block;
+            width: 100%;
+            height: clamp(200px, 38vh, 340px);
+            object-fit: cover;
+            background: var(--light-color);
+        }
+
+        .project-modal_copy {
+            padding: 24px 30px 30px;
+        }
+
+        .project-modal_copy h2 {
+            margin-bottom: 12px;
+            color: var(--dark-color);
+            font-size: 26px;
+        }
+
+        .project-modal_description {
+            color: var(--text-light);
+            line-height: 1.75;
+        }
+
+        .project-modal_description p + p {
+            margin-top: 12px;
+        }
+
+        @media screen and (max-width: 620px) {
+            .project-modal_copy {
+                padding: 20px;
+            }
+
+            .project-modal_copy h2 {
+                font-size: 22px;
+            }
         }
 
         /* Certifications */
@@ -458,7 +580,7 @@
         /* Responsive Design */
         @media screen and (max-width: 1024px) {
             .nav_links {
-                width: 60%;
+                width: 65%;
             }
             
             .details pre {
@@ -526,6 +648,12 @@
             }
         }
 
+        @media screen and (min-width: 621px) and (max-width: 1024px) {
+            .work {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media screen and (max-width: 620px) {
             nav {
                 height: 70px;
@@ -569,36 +697,272 @@
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
         .delay-5 { animation-delay: 0.5s; }
+
+
+        /* ===== Experience ===== */
+.exp_summary {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.exp_stat {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--light-color), var(--card-bg));
+    border: 1px solid var(--secondary-color);
+}
+
+.exp_stat h4 {
+    font-size: 28px;
+    color: var(--accent-color);
+}
+
+.exp_stat p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 3px solid var(--secondary-color);
+}
+
+.exp_card {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.exp_card::before {
+    content: '';
+    position: absolute;
+    left: -42px;
+    top: 30px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 4px solid var(--light-color);
+}
+
+.exp_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 180, 216, 0.2);
+}
+
+.exp_logo {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exp_logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.exp_info h3 {
+    font-size: 20px;
+    color: var(--dark-color);
+}
+
+.exp_role {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 2px 0;
+}
+
+.exp_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.exp_badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 50px;
+    background: var(--primary-color);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+.exp_badge.intern {
+    background: var(--accent-color);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+}
+
+.exp_info ul {
+    padding-left: 18px;
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+.exp_info li {
+    margin-bottom: 5px;
+}
+
+.exp_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.exp_tags span {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: var(--light-color);
+    -webkit-text-fill-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* ===== Skills ===== */
+#skills_main > .about_paragraph {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.skill_group {
+    margin-bottom: 0;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(202, 240, 248, 0.28), var(--card-bg));
+    border: 1px solid rgba(144, 224, 239, 0.7);
+    border-radius: 12px;
+}
+
+.skill_group h3 {
+    font-size: 16px;
+    color: var(--dark-color);
+    margin-bottom: 10px;
+}
+
+.skill_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 8px;
+}
+
+.skill_item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 10px;
+    background: var(--card-bg);
+    border-radius: 9px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.skill_item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 180, 216, 0.22);
+}
+
+.skill_item img {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.skill_item p {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-align: left;
+    line-height: 1.25;
+}
+
+@media screen and (max-width: 620px) {
+    .timeline { padding-left: 20px; }
+    .exp_card { flex-direction: column; }
+    .exp_card::before { left: -32px; }
+    #skills_main > .about_paragraph {
+        grid-template-columns: 1fr;
+    }
+    .skill_group {
+        padding: 14px;
+    }
+    .skill_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 1280px) {
+    #skills_main > .about_paragraph {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
     </style>
 </head>
 <body>
     <div class="container">
-        <nav id="navbar">
-            <h1>Portfolio</h1>
-            <div class="nav_links">
-                <a href="#about_main">About</a>
-                <a href="#work_main">My Work</a>
-                <a href="#certifications_main">Certificate</a>
-                <a href="#internship_main">Internship</a>
-                <a href="#footer_main">Contact Me</a>
-            </div>
-            <i class="icon fa-solid fa-bars fa-xl"></i>
-            <div class="drop_down_menu">
-                <a href="#about_main">About</a>
-                <a href="#work_main">My Work</a>
-                <a href="#certifications_main">Certificate</a>
-                <a href="#internship_main">Internship</a>
-                <a href="#footer_main">Contact Me</a>
-           </div>
-        </nav>
-
+       <nav id="navbar">
+    <h1>Portfolio</h1>
+    <div class="nav_links">
+        <a href="#about_main">About</a>
+        <a href="#skills_main">Skills</a>
+        <a href="#experience_main">Experience</a>
+        <a href="#work_main">My Work</a>
+        <a href="#certifications_main">Certificate</a>
+        <a href="#footer_main">Contact Me</a>
+    </div>
+    <i class="icon fa-solid fa-bars fa-xl"></i>
+    <div class="drop_down_menu">
+        <a href="#about_main">About</a>
+        <a href="#skills_main">Skills</a>
+        <a href="#experience_main">Experience</a>
+        <a href="#work_main">My Work</a>
+        <a href="#certifications_main">Certificate</a>
+        <a href="#internship_main">Internship</a>
+        <a href="#footer_main">Contact Me</a>
+    </div>
+</nav>
         <section class="section_one animate-fade">
             <div class="details">
                 <pre>
-Hello my name is 
 <span class="section_one_span">Hassan Sheikh</span>
-and i am a Software Engineer
-                </pre>
+Full Stack Developer building scalable web apps
+with MERN, NestJS, Next.js and TypeScript                </pre>
                 <a href="#about_main" class="section_one_link">Learn More</a>
             </div>
 
@@ -615,21 +979,195 @@ and i am a Software Engineer
                     <i class="arrow_icon fa-solid fa-angle-up fa-xl"></i>
                 </div>
                 <div class="about_paragraph about_shown">
-                    <p>I am a recent graduate in Software Engineering from the National University of Modern Languages (NUML), Islamabad. I have hands-on experience in building full-stack web applications using the MERN Stack (MongoDB, Express.js, React, and Node.js) through academic projects and professional internships. During my internships, I worked in collaborative Git environments, applied modern tools such as Docker and AWS for deployment, and performed frontend and backend testing to ensure application reliability and performance. I am eager to apply my technical skills and continue learning while contributing to a professional development team.</p>
+<p>I am a <strong class="about_highlight">Full Stack Developer</strong> with hands-on experience in the <strong class="about_highlight">MERN stack</strong> and currently work with <strong class="about_highlight">TypeScript, React, Next.js, and NestJS</strong> at <strong class="about_highlight">DataZoro</strong>, where I build features for a CRM and other web applications in a microservices architecture. I am a recent graduate in <strong class="about_highlight">Software Engineering</strong> from the National University of Modern Languages (NUML), Islamabad. Alongside my full-time role, I have completed internships at 10Pearls Technologies and Eurus Technologies, where I worked in collaborative Git environments, wrote frontend and backend tests with Jest and Mocha, and used tools like SonarQube and Socket.io. I have also integrated third-party services such as Microsoft Outlook and SendGrid, and I work with Docker and AWS (EC2, S3) for deployment. I enjoy building reliable, scalable applications and continuing to learn new technologies as part of a professional development team.</p>                </div>
+            </div>
+
+
+
+<!-- experience -------------------------------------- -->
+
+<div class="about animate-fade delay-2" id="experience_main">
+    <div class="about_top">
+        <h2>Experience</h2>
+        <i class="arrow_icon fa-solid fa-angle-up fa-xl"></i>
+    </div>
+    <div class="about_paragraph about_shown">
+
+        <!-- Summary -->
+        <div class="exp_summary">
+            <div class="exp_stat"><h4>1.5+ Years</h4><p>Total Experience</p></div>
+            <div class="exp_stat"><h4>3</h4><p>Companies</p></div>
+            <div class="exp_stat"><h4>1</h4><p>Full-Time Role</p></div>
+            <div class="exp_stat"><h4>2</h4><p>Internships</p></div>
+        </div>
+
+        <div class="timeline">
+
+            <!-- DataZoro -->
+            <div class="exp_card">
+                <div class="exp_logo"><img src="data_zoro_logo.jpg" alt="DataZoro logo"></div>
+                <div class="exp_info">
+                    <h3>DataZoro</h3>
+                    <p class="exp_role">Full Stack Developer <span class="exp_badge">Full Time</span></p>
+                    <div class="exp_meta">
+                        <span><i class="fa-solid fa-calendar"></i> Nov 2025 – Present</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</span>
+                    </div>
+                    <ul>
+                        <li>Developing full-stack features for a CRM and other web applications in a microservices architecture.</li>
+                        <li>Integrating third-party email services including Microsoft Outlook and SendGrid.</li>
+                        <li>Implementing AWS S3 for storing and retrieving email attachments.</li>
+                    </ul>
+                    <div class="exp_tags">
+                        <span>MERN</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>NestJS</span><span>Prisma</span><span>AWS S3</span>
+                    </div>
                 </div>
             </div>
 
+            <!-- 10Pearls -->
+            <div class="exp_card">
+                <div class="exp_logo"><img src="10_pearls_logo.jpg" alt="10Pearls logo"></div>
+                <div class="exp_info">
+                    <h3>10Pearls Technologies</h3>
+                    <p class="exp_role">MERN Stack Intern <span class="exp_badge intern">Internship</span></p>
+                    <div class="exp_meta">
+                        <span><i class="fa-solid fa-calendar"></i> Sept 2025 – Nov 2025</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</span>
+                    </div>
+                    <ul>
+                        <li>Worked on MERN stack projects in a collaborative Git environment.</li>
+                        <li>Used Pino Logger, Socket.io and SonarQube for logging, real-time updates and code quality.</li>
+                        <li>Performed frontend and backend testing with Jest and Mocha.</li>
+                    </ul>
+                    <div class="exp_tags">
+                        <span>MongoDB</span><span>Express.js</span><span>React</span><span>Node.js</span><span>Jest</span><span>Mocha</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eurus -->
+            <div class="exp_card">
+                <div class="exp_logo"><img src="eurus_technologies_logo.jpg" alt="Eurus Technologies logo"></div>
+                <div class="exp_info">
+                    <h3>Eurus Technologies</h3>
+                    <p class="exp_role">Java Developer Intern <span class="exp_badge intern">Internship</span></p>
+                    <div class="exp_meta">
+                        <span><i class="fa-solid fa-calendar"></i> June 2023 – Aug 2023</span>
+                        <span><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</span>
+                    </div>
+                    <ul>
+                        <li>Gained hands-on experience with MySQL and its connectivity with Java (JDBC).</li>
+                        <li>Successfully completed an interactive dashboard to manage an organization.</li>
+                    </ul>
+                    <div class="exp_tags">
+                        <span>Java</span><span>JDBC</span><span>MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- skills-------------------------------------- -->
+
+<div class="about animate-fade delay-1" id="skills_main">
+    <div class="about_top">
+        <h2>Skills</h2>
+        <i class="arrow_icon fa-solid fa-angle-up fa-xl"></i>
+    </div>
+    <div class="about_paragraph about_shown">
+
+        <div class="skill_group">
+            <h3>Languages</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript"><p>TypeScript</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><p>JavaScript</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"><p>Python</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><p>Java</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"><p>C++</p></div>
+            </div>
+        </div>
+
+        <div class="skill_group">
+            <h3>Frontend</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"><p>React</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js"><p>Next.js</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"><p>HTML5</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"><p>CSS</p></div>
+            </div>
+        </div>
+
+        <div class="skill_group">
+            <h3>Backend</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"><p>Node.js</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" alt="NestJS"><p>NestJS</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js"><p>Express.js</p></div>
+            </div>
+        </div>
+
+        <div class="skill_group">
+            <h3>Databases &amp; ORM</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"><p>MongoDB</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><p>MySQL</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis"><p>Redis</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg" alt="Prisma"><p>Prisma</p></div>
+            </div>
+        </div>
+
+        <div class="skill_group">
+            <h3>APIs &amp; Integrations</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.simpleicons.org/microsoftoutlook/0078D4" alt="Outlook"><p>Outlook / MS Graph</p></div>
+                <div class="skill_item"><img src="https://cdn.simpleicons.org/sendgrid/1A82E2" alt="SendGrid"><p>SendGrid</p></div>
+            </div>
+        </div>
+
+        <div class="skill_group">
+            <h3>Cloud &amp; DevOps</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS"><p>AWS</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><p>Docker</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" alt="GitHub Actions"><p>GitHub Actions</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"><p>Linux</p></div>
+            </div>
+        </div>
+
+        <div class="skill_group">
+            <h3>Testing &amp; Tools</h3>
+            <div class="skill_grid">
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg" alt="Jest"><p>Jest</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mocha/mocha-plain.svg" alt="Mocha"><p>Mocha</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chai/chai-original.svg" alt="Chai"><p>Chai</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman"><p>Postman</p></div>
+                <div class="skill_item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"><p>GitHub</p></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- my work-------------------------------------- -->
+
+
+
             <div class="about animate-fade delay-2 work_container" id="work_main">
                 <div class="about_top work_top">
-                    <h2>My Work</h2>
+                    <h2>Personal Projects</h2>
                     <i class="arrow_icon fa-solid fa-angle-up fa-xl"></i>
                 </div>
 
                 <div class="about_paragraph about_shown">
                     <div class="work">
                            <div class="project-card animate-fade delay-3">
-                            <h3>Health Havigator</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/Health-Navigator/tree/finializeProject" target="_blank"><img src="drop down menu.PNG" alt="URL Shortener"></a></div>
+                            <h3>Health Navigator</h3>
+                            <div class="work_img"><a href="https://github.com/HassanSheikh993/Health-Navigator/tree/finializeProject" target="_blank"><img src="drop down menu.PNG" alt="Health Navigator"></a></div>
+                               <div class="project_tags"><span>MERN</span><span>JWT</span><span>AWS S3</span><span>OCR</span><span>LLM</span></div>
                             <button class="btn work_btn">Learn More</button>
                             <div class="workDetails">
                                 <p>Health Navigator is a MERN stack web application that allows users to securely upload medical reports in image or PDF format and converts complex medical information into simple, easy-to-understand language. The system features secure user authentication with JWT, OTP-based email verification, and encrypted passwords, while medical reports are safely stored on AWS S3. It integrates Python-based OCR to extract text from uploaded reports and uses DeepSeek/GPT LLM to generate clear medical summaries, helping users better understand their health information.
@@ -637,54 +1175,49 @@ and i am a Software Engineer
                             </div>
                         </div>
 
-                        <div class="project-card animate-fade delay-3">
-                            <h3>URL Shortener Service</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/hassan-innovaxel-sheikh/tree/dev" target="_blank"><img src="Link-Shortener-Illustration.jpg" alt="URL Shortener"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>This project is a URL Shortener Service that converts long URLs into short, It's built using the MERN stack (MongoDB, Express.js, React, Node.js), easy-to-share links. It includes a REST API (built with Node.js + Express + MongoDB) to create, manage, and track short URLs. Key features: generating unique short codes, redirecting to original URLs, and providing click statistics. Optionally, a React frontend can be added for user interaction. The API handles all core operations, while the frontend (if included) offers a simple UI to submit and view links. Perfect for learning backend-focuses MERN stack development.</p>
-                            </div>
-                        </div>
+                <div class="project-card animate-fade delay-3">
+    <h3>Small Web Browser</h3>
+    <div class="work_img"><a href="https://github.com/HassanSheikh993/small-web" target="_blank"><img src="small_app.png" alt="Small Web Browser"></a></div>
+    <div class="project_tags"><span>Next.js</span><span>NestJS</span><span>MongoDB</span><span>TypeScript</span></div>
+    <button class="btn work_btn">Learn More</button>
+    <div class="workDetails">
+        <p>A browser-in-the-browser built with Next.js, NestJS, MongoDB and TypeScript. Users can type addresses, follow links (including broken ones), go back and forward, and see their per-user browsing history. It includes full-text search across all published pages and lets anyone publish their own one-page site in HTML. Untrusted HTML is sanitized and sandboxed so published pages cannot break out into the app's interface. The database comes with a deterministic, repeatable seed script.</p>
+    </div>
+</div>
+
+
+
+<div class="project-card animate-fade delay-3">
+    <h3>Equipment Ledger</h3>
+    <div class="work_img"><a href="https://github.com/HassanSheikh993/equipment-ledger" target="_blank"><img src="equipment-ledger.PNG" alt="Equipment Ledger"></a></div>
+    <div class="project_tags"><span>Next.js</span><span>NestJS</span><span>MongoDB</span><span>TypeScript</span></div>
+    <button class="btn work_btn">Learn More</button>
+    <div class="workDetails">
+        <p>A full-stack equipment ledger for a construction-site tool store, built with Next.js, NestJS, MongoDB and TypeScript. It tracks issuing and returning assets, reservations, and certification checks for restricted equipment. The ledger guarantees an asset is never held by two workers at once, even under concurrent requests, and rejects overlapping reservations. It records both when a movement happened and when it was logged, supports corrections that stay visible in the history, and prevents duplicate entries from double-clicks or retried requests. The store can be reconstructed as it stood at any past moment. A deterministic seed script generates 30 days of sample data.</p>
+        <p style="margin-top:10px;">
+            <a href="https://github.com/HassanSheikh993/equipment-ledger-frontend" target="_blank" style="color:var(--primary-color); font-weight:600;">Frontend repo</a> |
+            <a href="https://github.com/HassanSheikh993/equipment-ledger" target="_blank" style="color:var(--primary-color); font-weight:600;">Backend repo</a>
+        </p>
+    </div>
+</div>
 
                         <div class="project-card animate-fade delay-4">
                             <h3>Blogify</h3>
                             <div class="work_img"><a href="https://github.com/HassanSheikh993/blogging-website" target="_blank"><img src="blogging.PNG" alt="Blogify"></a></div>
+                            <div class="project_tags"><span>MERN</span><span>Redis</span><span>Docker</span><span>MVC</span></div>
                             <button class="btn work_btn">Learn More</button>
                             <div class="workDetails">
                                 <p>Blogify is a simple and modern blogging website where users can share short, informative posts like quick tech tips or learning notes. It's built using the MERN stack (MongoDB, Express.js, React, Node.js), with a clean and responsive design using HTML and CSS. To improve performance, it uses Redis for caching frequently accessed data. The project follows the MVC architecture, keeping the code well-structured and maintainable. Everything runs smoothly in Docker containers, managed with a single docker-compose.yaml file — this makes it easy to set up, test, and deploy the full application with just one command.</p>
                             </div>
                         </div>
 
-                        <div class="project-card animate-fade delay-5">
-                            <h3>Anime Fusion</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/anime-fusion" target="_blank"><img src="anime.PNG" alt="Anime Fusion"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>Anime Fusion is a fun and simple web app where users can log in, search for their favorite anime, and view results fetched from a live anime API. The project is built with HTML, CSS, JavaScript, Express.js, and EJS templates, and follows a secure login system using JWT authentication with cookies. It features user registration, profile updates, and protected routes using middleware. The anime search result is rendered dynamically based on user input. Everything is organized using an MVC-like pattern, and the UI is responsive and user-friendly.</p>
-                            </div>
-                        </div>
-
-                        <div class="project-card animate-fade">
-                            <h3>Rock Paper Scissors</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/rock-paper-scissors-game" target="_blank"><img src="r-p-s.PNG" alt="Rock Paper Scissors"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>This is a simple Rock Paper Scissors game built using HTML, CSS, JavaScript. The user can choose between rock, paper, or scissors, and the computer randomly selects its choice. The result is then displayed showing whether the user wins, loses, or ties.</p>
-                            </div>
-                        </div>
-
-                        <div class="project-card animate-fade">
-                            <h3>Weather App</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/rock-paper-scissors-game" target="_blank"><img src="weatherApp.png" alt="Weather App"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>This Weather App is built using HTML, CSS, and JavaScript. It allows users to search for any city and fetches real-time weather data from a weather API. The app displays key information like temperature, weather conditions, humidity, and wind speed. It's a simple project that demonstrates how to work with APIs and dynamically update the UI based on user input.</p>
-                            </div>
-                        </div>
+                   
+                
 
                         <div class="project-card animate-fade">
                             <h3>CorporateHub</h3>
                             <div class="work_img"><a href="https://github.com/HassanSheikh993/CorporateHub" target="_blank"><img src="java project.PNG" alt="CorporateHub"></a></div>
+                            <div class="project_tags"><span>Java</span><span>JDBC</span><span>MySQL</span></div>
                             <button class="btn work_btn">Learn More</button>
                             <div class="workDetails">
                                 <p>This is an independent project that show my development skills in creating "company management system" from scratch. Utilizing java for both frontend and backend development the system is also connects to a database (JDBC).</p>
@@ -694,42 +1227,18 @@ and i am a Software Engineer
                         <div class="project-card animate-fade">
                             <h3>Inventory-Management-system</h3>
                             <div class="work_img"><a href="https://github.com/HassanSheikh993/Inventory-Tracking-Management-system" target="_blank"><img src="dsa project.PNG" alt="Inventory Management"></a></div>
+                            <div class="project_tags"><span>C++</span><span>Data Structures</span><span>Algorithms</span></div>
                             <button class="btn work_btn">Learn More</button>
                             <div class="workDetails">
                                 <p>This is an Group project of 3 semester "Inventory Tracking/Management system". Utilizing DSA in C++ for development the system.</p>
                             </div>
                         </div>
     
-                        <div class="project-card animate-fade">
-                            <h3>Rent a Car</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/Rent-a-car" target="_blank"><img src="rent a car.PNG" alt="Rent a Car"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>I developed a Rent-A-Car front-end website utilizing HTML, CSS, JavaScript, and jQuery. The project incorporates both grid and flex layouts for responsive and adaptive design. JavaScript and jQuery are used for dynamic content and DOM manipulation to enhance user interactions. The website showcases my skills in creating interactive and visually appealing web pages.</p>
-                            </div>
-                        </div>
-
-                        <div class="project-card animate-fade">
-                            <h3>CognoRise-Infotech</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/CognoRise-Infotech" target="_blank"><img src="python project.PNG" alt="CognoRise Infotech"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>During my internship at CognoRise-Infotech, I developed several basic Python programs to enhance my skills. These projects included a password generator, a dice rolling simulator, a Rock-Paper-Scissors game, and a calculator. These projects helped me practice fundamental programming concepts and improve my coding abilities.</p>
-                            </div>
-                        </div>
-
-                        <div class="project-card animate-fade">
-                            <h3>Password generator</h3>
-                            <div class="work_img"><a href="https://github.com/HassanSheikh993/CognoRise-Infotech/blob/main/Password_generator.py" target="_blank"><img src="password_generator.jpg" alt="Password Generator"></a></div>
-                            <button class="btn work_btn">Learn More</button>
-                            <div class="workDetails">
-                                <p>The password generator program is written in Python and creates strong, customizable passwords. It uses lists of alphabets, capital letters, numbers, and special characters to generate passwords based on user-defined length and complexity. Users can choose between "easy," "normal," and "hard" difficulty levels, each with different proportions of character types. The program ensures that the generated password meets the length and complexity requirements by filling in any remaining characters. Finally, it shuffles the characters to create a secure password and prints the result.</p>
-                            </div>
-                        </div>
 
                         <div class="project-card animate-fade">
                             <h3>Coffee Machine</h3>
                             <div class="work_img"><a href="https://github.com/HassanSheikh993/CognoRise-Infotech/blob/main/coffee_order.py" target="_blank"><img src="coffee mechine project.jpg" alt="Coffee Machine"></a></div>
+                            <div class="project_tags"><span>Python</span></div>
                             <button class="btn work_btn">Learn More</button>
                             <div class="workDetails">
                                 <p>This Python program simulates a coffee machine that offers three types of drinks: latte, black coffee, and ice coffee. The program keeps track of available resources (water, coffee, milk) and calculates the cost of each drink. Users can place orders, check the availability of resources, and view the total profit made. The program ensures that sufficient resources are available before making a drink and handles payment transactions, including giving back change if necessary.</p>
@@ -775,32 +1284,7 @@ and i am a Software Engineer
                 </div>   
             </div>
 
-            <div class="about animate-fade" id="internship_main">
-                <div class="about_top">
-                    <h2>Internships</h2>
-                    <i class="arrow_icon fa-solid fa-angle-up fa-xl"></i>
-                </div>
-                  <div class="certificate animate-fade">
-                    <div class="certificate_img">
-                        <img src="image.png" alt="Internship Certificate">
-                    </div>
-                    <div class="about_paragraph about_shown">
-                        <h3>10 pearls</h3>
-                        <p>I worked on MERN Stack projects from September 2025 to December 2025, where I gained hands-on experience with MongoDB, Express.js, React.js, and Node.js in a collaborative Git environment. During this period, I implemented Pino Logger for efficient logging, used WebSocket.io to enable real-time updates, and applied SonarQube to maintain high code quality standards. I also performed both frontend and backend testing using Jest and Mocha to ensure the reliability, performance, and stability of the applications.</p>
-
-                    </div>
-                </div>    
-
-                <div class="certificate animate-fade">
-                    <div class="certificate_img">
-                        <img src="Certificate (1) (1).jpg" alt="Internship Certificate">
-                    </div>
-                    <div class="about_paragraph about_shown">
-                        <h3>Interns Pakistan</h3>
-                        <p>I completed a front-end development internship at Interns Pakistan, where I honed my skills in HTML, CSS, JavaScript, and PHP. During this internship, I also learned jQuery and practiced making websites responsive. This experience provided me with practical knowledge in building user-friendly and visually appealing web pages, enhancing my web development capabilities significantly.</p>
-                    </div>
-                </div>      
-            </div>
+       
         </section>
 
         <footer id="footer_main" class="animate-fade">
@@ -814,6 +1298,17 @@ and i am a Software Engineer
             </div>
         </footer>
     </div>
+
+    <dialog class="project-modal" aria-labelledby="project-modal-title">
+        <button class="project-modal_close" type="button" aria-label="Close project details">&times;</button>
+        <div class="project-modal_content">
+            <img class="project-modal_image" src="" alt="">
+            <div class="project-modal_copy">
+                <h2 id="project-modal-title"></h2>
+                <div class="project-modal_description"></div>
+            </div>
+        </div>
+    </dialog>
 
     <script>
         // Navbar scroll effect
@@ -851,15 +1346,34 @@ and i am a Software Engineer
             });
         });
 
-        // Work details toggle
+        // Project details dialog
+        const projectModal = document.querySelector(".project-modal");
+        const projectModalImage = projectModal.querySelector(".project-modal_image");
+        const projectModalTitle = projectModal.querySelector("#project-modal-title");
+        const projectModalDescription = projectModal.querySelector(".project-modal_description");
+
         document.querySelectorAll(".project-card").forEach(card => {
             const btn = card.querySelector(".work_btn");
             const details = card.querySelector(".workDetails");
-            
+
             btn.addEventListener("click", () => {
-                details.classList.toggle("workDetailsShown");
-                btn.textContent = details.classList.contains("workDetailsShown") ? "Show Less" : "Learn More";
+                const image = card.querySelector(".work_img img");
+                projectModalTitle.textContent = card.querySelector("h3").textContent;
+                projectModalImage.src = image.src;
+                projectModalImage.alt = image.alt;
+                projectModalDescription.innerHTML = details.innerHTML;
+                projectModal.showModal();
             });
+        });
+
+        projectModal.querySelector(".project-modal_close").addEventListener("click", () => {
+            projectModal.close();
+        });
+
+        projectModal.addEventListener("click", event => {
+            if (event.target === projectModal) {
+                projectModal.close();
+            }
         });
 
         // Smooth scrolling for anchor links
