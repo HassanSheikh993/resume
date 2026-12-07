@@ -42,6 +42,11 @@
             transition: var(--transition);
         }
 
+        :focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
         .container {
             height: 100%;
             width: 100%;
@@ -335,7 +340,7 @@
             transition: var(--transition);
         }
 
-        .work_img:hover img {
+        .project-card:hover .work_img img {
             transform: scale(1.05);
         }
 
@@ -364,6 +369,7 @@
             -webkit-background-clip: border-box;
             color: #fff;
             -webkit-text-fill-color: #fff;
+            transition: var(--transition);
         }
 
         .workDetails {
@@ -424,6 +430,14 @@
             backdrop-filter: blur(4px);
         }
 
+        .project-modal[open] {
+            animation: modalEnter 220ms ease-out both;
+        }
+
+        .project-modal[open]::backdrop {
+            animation: backdropEnter 220ms ease-out both;
+        }
+
         .project-modal_content {
             max-height: 90vh;
             overflow-y: auto;
@@ -464,12 +478,42 @@
 
         .project-modal_copy {
             padding: 24px 30px 30px;
+            background: linear-gradient(180deg, rgba(202, 240, 248, 0.24), var(--card-bg) 150px);
         }
 
         .project-modal_copy h2 {
             margin-bottom: 12px;
             color: var(--dark-color);
             font-size: 26px;
+        }
+
+        .project-modal_heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(144, 224, 239, 0.65);
+        }
+
+        .project-modal_heading h2 {
+            position: relative;
+            min-width: 0;
+            margin-bottom: 0;
+            padding-bottom: 8px;
+        }
+
+        .project-modal_heading h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 52px;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
         }
 
         .project-modal_description {
@@ -481,6 +525,25 @@
             margin-top: 12px;
         }
 
+        .project-modal_github {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .project-modal_github:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 119, 182, 0.3);
+        }
+
         @media screen and (max-width: 620px) {
             .project-modal_copy {
                 padding: 20px;
@@ -488,6 +551,17 @@
 
             .project-modal_copy h2 {
                 font-size: 22px;
+            }
+
+            .project-modal_heading {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .project-modal_github {
+                gap: 7px;
+                padding: 9px 11px;
+                font-size: 13px;
             }
         }
 
@@ -522,6 +596,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.25s ease;
         }
 
         .certificate h3 {
@@ -688,6 +763,22 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -48%) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes backdropEnter {
+            from { background: rgba(25, 30, 38, 0); }
+            to { background: rgba(25, 30, 38, 0.68); }
+        }
+
         .animate-fade {
             animation: fadeIn 0.6s ease forwards;
         }
@@ -780,6 +871,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transition: transform 0.25s ease;
 }
 
 .exp_info h3 {
@@ -901,6 +993,7 @@
     width: 32px;
     height: 32px;
     object-fit: contain;
+    transition: transform 0.25s ease;
 }
 
 .skill_item p {
@@ -929,6 +1022,30 @@
 @media screen and (min-width: 1280px) {
     #skills_main > .about_paragraph {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (hover: hover) {
+    .skill_item:hover img,
+    .exp_card:hover .exp_logo img,
+    .certificate:hover .certificate_img img {
+        transform: scale(1.06);
+    }
+
+    .project_tags span:hover {
+        background-color: var(--primary-color);
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
@@ -1304,7 +1421,13 @@ with MERN, NestJS, Next.js and TypeScript                </pre>
         <div class="project-modal_content">
             <img class="project-modal_image" src="" alt="">
             <div class="project-modal_copy">
-                <h2 id="project-modal-title"></h2>
+                <div class="project-modal_heading">
+                    <h2 id="project-modal-title"></h2>
+                    <a class="project-modal_github" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        View on GitHub
+                    </a>
+                </div>
                 <div class="project-modal_description"></div>
             </div>
         </div>
@@ -1351,6 +1474,7 @@ with MERN, NestJS, Next.js and TypeScript                </pre>
         const projectModalImage = projectModal.querySelector(".project-modal_image");
         const projectModalTitle = projectModal.querySelector("#project-modal-title");
         const projectModalDescription = projectModal.querySelector(".project-modal_description");
+        const projectModalGithub = projectModal.querySelector(".project-modal_github");
 
         document.querySelectorAll(".project-card").forEach(card => {
             const btn = card.querySelector(".work_btn");
@@ -1358,10 +1482,12 @@ with MERN, NestJS, Next.js and TypeScript                </pre>
 
             btn.addEventListener("click", () => {
                 const image = card.querySelector(".work_img img");
+                const projectLink = card.querySelector(".work_img a");
                 projectModalTitle.textContent = card.querySelector("h3").textContent;
                 projectModalImage.src = image.src;
                 projectModalImage.alt = image.alt;
                 projectModalDescription.innerHTML = details.innerHTML;
+                projectModalGithub.href = projectLink.href;
                 projectModal.showModal();
             });
         });
@@ -1379,6 +1505,11 @@ with MERN, NestJS, Next.js and TypeScript                </pre>
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || !targetId.startsWith("#") || targetId === "#") {
+                    return;
+                }
+
                 e.preventDefault();
                 
                 // Close dropdown menu if open
@@ -1386,7 +1517,6 @@ with MERN, NestJS, Next.js and TypeScript                </pre>
                     dropDownMenu.classList.remove("drop_down_menu_shown");
                 }
                 
-                const targetId = this.getAttribute('href');
                 const targetElement = document.querySelector(targetId);
                 
                 if (targetElement) {
